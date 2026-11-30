@@ -1,0 +1,32 @@
+# ============================================================
+# SeaSpill Sentinel - Apache configuration (XAMPP)
+# The app is served from  http://localhost/oil-spill
+#
+#  * Options -Indexes       hides directory listings
+#  * SPA fallback           every URL that is not a real file
+#                           or directory is rewritten to the
+#                           Vite build's index.html so React
+#                           Router (BrowserRouter) controls the
+#                           entry point. This makes clean paths
+#                           like localhost/oil-spill/main work.
+# ============================================================
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /oil-spill/
+
+  # Requested path maps to a real file or directory -> serve it directly.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Everything else -> Single Page Application entry point.
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Basic security headers for the prototype.
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>

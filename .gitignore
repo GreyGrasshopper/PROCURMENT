@@ -1,0 +1,35 @@
+# --- secrets ---
+.env
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --- ML artifacts ---
+spill_detection/models/*.pth
+spill_detection/models/*.h5
+spill_detection/models/*.onnx
+
+# --- data files (regenerate with scripts/generate_sample_data.py) ---
+data/satellite/sample/*.png
+data/ais/sample/*.csv
+
+# --- frontend ---
+node_modules/
+dashboard/frontend/dist/
+dashboard/frontend/.env
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# --- runtime artifacts ---
+reports/.report_counter
+dashboard/frontend/dev.log
